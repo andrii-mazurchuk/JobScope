@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "job-analytics"
+version = "0.1.0"
+description = "Job market analytics pipeline built on JobSpy"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "Your Name" }
+]
+
+dependencies = [
+    "python-jobspy",
+    "pandas",
+    "pyyaml",
+    "typer",
+    "rich",
+]
+
+[project.scripts]
+job-analytics = "job_analytics.cli:app"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.optional-dependencies]
+parquet = ["pyarrow"]
+dev = ["pytest"]

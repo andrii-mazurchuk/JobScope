@@ -1,0 +1,33 @@
+search:
+  site_name: ["indeed", "linkedin"]
+  location: "Poland"
+  results_wanted: 50
+  hours_old: 72
+  is_remote: false
+  proxies: []  # you can also do: ["http://${PROXY_USER}:${PROXY_PASS}@1.2.3.4:8080"]
+
+titles:
+  - "MCP Engineer"
+  - "AI Platform Engineer"
+  - "Data Engineer"
+
+output:
+  data_dir: "data"
+  raw_subdir: "raw"
+  processed_subdir: "processed"
+  runs_subdir: "runs"
+  raw_format: "csv"
+  processed_format: "csv"
+  per_title_csv: false
+
+analytics:
+  enabled: ["skills"]
+  modules:
+    skills:
+      top_n: 30
+      case_sensitive: false
+      custom_skills:
+        - name: "rust"
+          aliases: ["rust"]
+        - name: "rocksdb"
+          aliases: ["rocksdb"]

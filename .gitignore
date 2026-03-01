@@ -1,0 +1,56 @@
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# =========================
+# IDEs
+# =========================
+.vscode/
+.idea/
+
+# =========================
+# Jupyter
+# =========================
+.ipynb_checkpoints/
+
+# =========================
+# OS files
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# Logs
+# =========================
+*.log
+
+# =========================
+# Project data (IMPORTANT)
+# =========================
+data/raw/*
+data/processed/*
+data/runs/*
+
+# keep folder structure
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/runs/.gitkeep
+
+# =========================
+# Environment variables
+# =========================
+.env

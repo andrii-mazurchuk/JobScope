@@ -1,0 +1,20 @@
+search:
+  site_name: ["indeed"]
+  location: "Poland"
+  results_wanted: 10
+  hours_old: 24
+  is_remote: true
+
+titles:
+  - "Software Engineer"
+
+output:
+  data_dir: "data"
+  raw_format: "csv"
+  processed_format: "csv"
+
+analytics:
+  enabled: ["skills"]
+  modules:
+    skills:
+      top_n: 10
