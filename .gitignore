@@ -45,6 +45,9 @@ data/raw/*
 data/processed/*
 data/runs/*
 
+examples/data/*
+
+
 # keep folder structure
 !data/raw/.gitkeep
 !data/processed/.gitkeep
