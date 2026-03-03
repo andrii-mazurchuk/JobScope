@@ -2,14 +2,17 @@ search:
   site_name: ["indeed", "linkedin"]
   location: "Poland"
   results_wanted: 50
-  hours_old: 24*7
+  hours_old: 180
   is_remote: false
   proxies: []  # you can also do: ["http://${PROXY_USER}:${PROXY_PASS}@1.2.3.4:8080"]
 
 titles:
-  - "MCP Engineer"
-  - "AI Platform Engineer"
-  - "Data Engineer"
+  - "java Developer"
+  - "java Software Developer"
+  - "java programmer"
+  - "java junior"
+  - "java middle"
+  - "java senior"
 
 output:
   data_dir: "data"
@@ -25,7 +28,7 @@ analytics:
   modules:
     skills:
       catalog: "software_engineering"
-      top_n: 30
+      top_n: 50
       case_sensitive: false
       custom_skills:
         - name: "rust"
