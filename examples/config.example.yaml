@@ -2,7 +2,7 @@ search:
   site_name: ["indeed", "linkedin"]
   location: "Poland"
   results_wanted: 50
-  hours_old: 72
+  hours_old: 24*7
   is_remote: false
   proxies: []  # you can also do: ["http://${PROXY_USER}:${PROXY_PASS}@1.2.3.4:8080"]
 
@@ -24,6 +24,7 @@ analytics:
   enabled: ["skills"]
   modules:
     skills:
+      catalog: "software_engineering"
       top_n: 30
       case_sensitive: false
       custom_skills:

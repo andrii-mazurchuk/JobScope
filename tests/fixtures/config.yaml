@@ -17,4 +17,5 @@ analytics:
   enabled: ["skills"]
   modules:
     skills:
+      catalog: "software_engineering"
       top_n: 10

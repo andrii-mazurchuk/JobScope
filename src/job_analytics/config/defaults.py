@@ -22,6 +22,7 @@ DEFAULT_CONFIG: dict = {
         "enabled": ["skills"],
         "modules": {
             "skills": {
+                "catalog": "software_engineering",
                 "top_n": 30,
                 "case_sensitive": False,
             }

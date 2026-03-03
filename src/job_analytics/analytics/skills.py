@@ -9,29 +9,7 @@ import pandas as pd
 from job_analytics.pipeline.context import PipelineContext
 from .base import AnalyticsModule
 
-
-_DEFAULT_SKILLS: List[Tuple[str, List[str]]] = [
-    # skill_name, aliases/patterns (regex-safe terms allowed)
-    ("python", ["python"]),
-    ("java", ["java"]),
-    ("javascript", ["javascript", "js"]),
-    ("typescript", ["typescript", "ts"]),
-    ("csharp", ["c#", "csharp", "c\\s*sharp"]),
-    ("cpp", ["c\\+\\+", "cpp"]),
-    ("sql", ["sql", "postgresql", "mysql", "mssql", "sql server"]),
-    ("aws", ["aws", "amazon web services"]),
-    ("azure", ["azure"]),
-    ("gcp", ["gcp", "google cloud"]),
-    ("docker", ["docker"]),
-    ("kubernetes", ["kubernetes", "k8s"]),
-    ("linux", ["linux"]),
-    ("git", ["git", "github", "gitlab"]),
-    ("rest", ["rest", "rest api", "api"]),
-    ("spark", ["spark", "pyspark"]),
-    ("airflow", ["airflow"]),
-    ("ml", ["machine learning", "\\bml\\b"]),
-    ("data engineering", ["data engineer", "data engineering"]),
-]
+from job_analytics.analytics.skill_catalog import get_catalog
 
 
 def _compile_patterns(skills: List[Tuple[str, List[str]]], case_sensitive: bool) -> Dict[str, re.Pattern]:
@@ -63,16 +41,21 @@ class SkillsModule(AnalyticsModule):
         self.top_n = int(cfg.get("top_n", 30))
         self.case_sensitive = bool(cfg.get("case_sensitive", False))
 
-        # allow config override:
-        # analytics.modules.skills.custom_skills: [{name: "rust", aliases:["rust"]}, ...]
+        catalog_name = cfg.get("catalog", "software_engineering")
+        catalog = get_catalog(catalog_name)
+
+        skills = [(s.name, s.aliases) for s in catalog.skills]
+
+        # allow user extensions from config
         custom = cfg.get("custom_skills", [])
-        skills = list(_DEFAULT_SKILLS)
         if isinstance(custom, list):
             for item in custom:
-                if isinstance(item, dict) and isinstance(item.get("name"), str) and isinstance(item.get("aliases"), list):
-                    skills.append((item["name"], [str(x) for x in item["aliases"]]))
+                if isinstance(item, dict):
+                    skills.append((item["name"], item["aliases"]))
 
         self.patterns = _compile_patterns(skills, self.case_sensitive)
+
+
 
     def run(self, jobs_df: pd.DataFrame, ctx: PipelineContext) -> Dict[str, pd.DataFrame]:
         if jobs_df.empty:
